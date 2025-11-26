@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>از ایده تا MVP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Vazirmatn", "Inter", sans-serif;
+      }
+      .progress-inner {
+        transition: width 300ms ease;
+      }
+      /* Custom styles for hidden steps */
+      .step-content {
+        display: none;
+      }
+      .step-content.active {
+        display: block;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-2xl">
+      <div class="flex justify-between items-center mb-2">
+        <div>
+          <h1 class="text-2xl font-bold text-gray-900">از ایده تا MVP</h1>
+          <p class="text-sm text-gray-600 mt-1">
+            یک فایل ساده برای نوشتن، بررسی و سازمان‌دهی ایده‌ها به صورت
+            مرحله‌ای.
+          </p>
+        </div>
+        <span id="step-indicator" class="text-lg font-medium text-blue-600"
+          >گام 1 از 12</span
+        >
+      </div>
+
+      <!-- Progress bar -->
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-2">
+          <div class="text-sm text-gray-600">پیشرفت</div>
+          <div id="progress-text" class="text-sm text-gray-600">0%</div>
+        </div>
+        <div class="w-full bg-gray-200 rounded-full h-2">
+          <div
+            id="skdev-progress"
+            class="bg-gradient-to-r from-green-400 to-blue-500 h-2 rounded-full progress-inner"
+            style="width: 0%"
+          ></div>
+        </div>
+      </div>
+
+      <div id="form-steps-container" class="mb-8">
+        <div id="step-0" class="step-content active space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 1: تعریف دقیق ایده
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: دقیقاً روشن کنید که چه چیزی را می‌خواهید حل کنید یا به دست
+            آورید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="productVision"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >چشم‌انداز محصول:</label
+            >
+            <textarea
+              id="productVision"
+              name="productVision"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: ایجاد پلتفرمی برای..."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="problemStatement"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >بیانیه مشکل:</label
+            >
+            <textarea
+              id="problemStatement"
+              name="problemStatement"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مشکلی که می‌خواهیم حل کنیم..."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="targetAudience"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >مخاطب هدف:</label
+            >
+            <textarea
+              id="targetAudience"
+              name="targetAudience"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="کاربران اصلی ما چه کسانی هستند؟"
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="coreAssumptions"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >فرضیات اصلی:</label
+            >
+            <textarea
+              id="coreAssumptions"
+              name="coreAssumptions"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مستندسازی فرضیات پشت ایده..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-1" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 2: تعیین اهداف و تعریف معیارهای موفقیت
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: اهداف قابل اندازه‌گیری برای MVP خود تعیین کنید.
+          </p>
+          <div class="flex flex-col">
+            <label for="mvpGoals" class="text-sm font-medium text-gray-700 mb-1"
+              >اهداف MVP:</label
+            >
+            <textarea
+              id="mvpGoals"
+              name="mvpGoals"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: دستیابی به نرخ حفظ 40% در 30 روز."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="successMetrics"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >معیارهای کلیدی موفقیت (KPIs):</label
+            >
+            <textarea
+              id="successMetrics"
+              name="successMetrics"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="نرخ حفظ کاربر، نرخ تبدیل، نرخ ریزش..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-2" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 3: اولویت‌بندی ویژگی‌ها (تعیین دامنه MVP)
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: کوچکترین مجموعه ویژگی‌ها را که حداکثر ارزش را ارائه می‌دهد،
+            شناسایی کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="mustHaveFeatures"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ویژگی‌های ضروری (Must-have):</label
+            >
+            <textarea
+              id="mustHaveFeatures"
+              name="mustHaveFeatures"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="ویژگی‌های حیاتی که ارزش اصلی را نشان می‌دهند."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="shouldHaveFeatures"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ویژگی‌های مهم (Should-have):</label
+            >
+            <textarea
+              id="shouldHaveFeatures"
+              name="shouldHaveFeatures"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="ویژگی‌های با تاثیر بالا که ممکن است بعداً اضافه شوند."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="couldHaveFeatures"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ویژگی‌های قابل انجام (Could-have):</label
+            >
+            <textarea
+              id="couldHaveFeatures"
+              name="couldHaveFeatures"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="ویژگی‌های کوچک که در صورت وجود زمان اضافه می‌شوند."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="wontHaveFeatures"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ویژگی‌های غیرضروری (Won't-have):</label
+            >
+            <textarea
+              id="wontHaveFeatures"
+              name="wontHaveFeatures"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="ویژگی‌هایی که در این مرحله اضافه نخواهند شد."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-3" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 4: ایجاد داستان‌های کاربر و الزامات
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: آنچه که ساخته خواهد شد را به صورت ساختاریافته مستند کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="userStory1"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >داستان کاربر 1:</label
+            >
+            <textarea
+              id="userStory1"
+              name="userStory1"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="به عنوان یک [کاربر], من می‌خواهم [کاری انجام دهم], تا بتوانم [منفعت خاصی] را به دست آورم."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="acceptanceCriteria1"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >معیارهای پذیرش 1:</label
+            >
+            <textarea
+              id="acceptanceCriteria1"
+              name="acceptanceCriteria1"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="شرایطی که باید برای تکمیل داستان برآورده شود."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="userStory2"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >داستان کاربر 2 (اختیاری):</label
+            >
+            <textarea
+              id="userStory2"
+              name="userStory2"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="داستان کاربر دوم (اگر لازم است)."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="acceptanceCriteria2"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >معیارهای پذیرش 2 (اختیاری):</label
+            >
+            <textarea
+              id="acceptanceCriteria2"
+              name="acceptanceCriteria2"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="معیارهای پذیرش داستان کاربر دوم."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-4" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 5: نمونه‌سازی و طراحی
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: محصول خود را تجسم کنید تا بازخورد اولیه را جمع‌آوری کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="prototypingTools"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ابزارهای نمونه‌سازی و طراحی:</label
+            >
+            <input
+              type="text"
+              id="prototypingTools"
+              name="prototypingTools"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: Figma, Sketch, Balsamiq"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="wireframeLink"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >لینک وایرفریم‌ها/نمونه‌های اولیه:</label
+            >
+            <input
+              type="url"
+              id="wireframeLink"
+              name="wireframeLink"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="https://your-prototype-link.com"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="feedbackSummary"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >خلاصه بازخورد طراحی:</label
+            >
+            <textarea
+              id="feedbackSummary"
+              name="feedbackSummary"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="خلاصه بازخوردهای جمع‌آوری شده از کاربران."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-5" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 6: برنامه‌ریزی فنی و معماری
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: پشته فناوری و زیرساخت مناسب را انتخاب کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="frontendTech"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >فناوری فرانت‌اند انتخاب شده:</label
+            >
+            <input
+              type="text"
+              id="frontendTech"
+              name="frontendTech"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: React, Vue.js"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="backendTech"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >فناوری بک‌اند انتخاب شده:</label
+            >
+            <input
+              type="text"
+              id="backendTech"
+              name="backendTech"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: Node.js, Python (Django/Flask)"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label for="database" class="text-sm font-medium text-gray-700 mb-1"
+              >پایگاه داده:</label
+            >
+            <input
+              type="text"
+              id="database"
+              name="database"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: PostgreSQL, MongoDB"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="cloudProvider"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ارائه‌دهنده ابری:</label
+            >
+            <input
+              type="text"
+              id="cloudProvider"
+              name="cloudProvider"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: Google Cloud, AWS"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="securityConsiderations"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ملاحظات امنیتی کلیدی:</label
+            >
+            <textarea
+              id="securityConsiderations"
+              name="securityConsiderations"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: رمزنگاری داده‌ها، رعایت GDPR"
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-6" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 7: برنامه‌ریزی منابع و برآورد زمان‌بندی
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: انتظارات روشنی برای اندازه تیم، بودجه و زمان‌بندی تحویل تعیین
+            کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="teamRoles"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >نقش‌های تیم:</label
+            >
+            <textarea
+              id="teamRoles"
+              name="teamRoles"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: مدیر محصول، مهندس نرم‌افزار، طراح UI/UX"
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="estimatedTimeline"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >زمان‌بندی تخمینی:</label
+            >
+            <input
+              type="text"
+              id="estimatedTimeline"
+              name="estimatedTimeline"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: 3 ماه، 6 اسپرینت"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="estimatedBudget"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >بودجه تخمینی:</label
+            >
+            <input
+              type="text"
+              id="estimatedBudget"
+              name="estimatedBudget"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: 50,000 دلار"
+            />
+          </div>
+        </div>
+
+        <div id="step-7" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 8: توسعه و تکرار
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: MVP خود را به صورت افزایشی بسازید، به طور مداوم اعتبارسنجی
+            کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="developmentApproach"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >رویکرد توسعه:</label
+            >
+            <input
+              type="text"
+              id="developmentApproach"
+              name="developmentApproach"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: چابک (Agile), Scrum"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="sprintLength"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >طول اسپرینت:</label
+            >
+            <input
+              type="text"
+              id="sprintLength"
+              name="sprintLength"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: 2 هفته"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="challengesLearnings"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >چالش‌ها و آموخته‌های کلیدی:</label
+            >
+            <textarea
+              id="challengesLearnings"
+              name="challengesLearnings"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مشکلاتی که در طول توسعه با آن روبرو شدید و راه‌حل‌ها."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-8" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 9: تست و تضمین کیفیت
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: از قابلیت اطمینان و کیفیت MVP اطمینان حاصل کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="testingMethods"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >روش‌های تست مورد استفاده:</label
+            >
+            <textarea
+              id="testingMethods"
+              name="testingMethods"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: تست واحد، تست دستی، تست بتا"
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="bugsFound"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >اشکالات کلیدی یافت شده:</label
+            >
+            <textarea
+              id="bugsFound"
+              name="bugsFound"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="اشکالات مهمی که برطرف شدند."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label for="qaNotes" class="text-sm font-medium text-gray-700 mb-1"
+              >یادداشت‌های QA:</label
+            >
+            <textarea
+              id="qaNotes"
+              name="qaNotes"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="هر گونه یادداشت مرتبط با تضمین کیفیت."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-9" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 10: راه‌اندازی MVP و اندازه‌گیری بازخورد
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: محصول را برای مخاطبان هدف منتشر کنید تا بازخورد دریافت کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="launchDate"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >تاریخ راه‌اندازی:</label
+            >
+            <input
+              type="date"
+              id="launchDate"
+              name="launchDate"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="analyticsTools"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >ابزارهای تحلیل مورد استفاده:</label
+            >
+            <input
+              type="text"
+              id="analyticsTools"
+              name="analyticsTools"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="مثال: Mixpanel, Amplitude, Google Analytics"
+            />
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="launchMetrics"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >معیارهای راه‌اندازی کلیدی:</label
+            >
+            <textarea
+              id="launchMetrics"
+              name="launchMetrics"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="نرخ جذب اولیه، تعامل کاربر."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="initialFeedback"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >بازخورد اولیه کاربر:</label
+            >
+            <textarea
+              id="initialFeedback"
+              name="initialFeedback"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="جمع‌آوری بازخوردهای اولیه از کاربران واقعی."
+            ></textarea>
+          </div>
+        </div>
+
+        <div id="step-10" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">
+            گام 11: تکرار و بهبود
+          </h2>
+          <p class="text-gray-600 mb-6">
+            هدف: از MVP خود بیاموزید و به سرعت تکرار کنید.
+          </p>
+          <div class="flex flex-col">
+            <label
+              for="improvementAreas"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >زمینه‌های بهبود:</label
+            >
+            <textarea
+              id="improvementAreas"
+              name="improvementAreas"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="ویژگی‌هایی که باید بهبود یابند یا اضافه شوند."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="nextSteps"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >گام‌های بعدی:</label
+            >
+            <textarea
+              id="nextSteps"
+              name="nextSteps"
+              rows="4"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="برنامه‌های آتی برای توسعه محصول."
+            ></textarea>
+          </div>
+          <div class="flex flex-col">
+            <label
+              for="pivotContinueDecision"
+              class="text-sm font-medium text-gray-700 mb-1"
+              >تصمیم نهایی (Pivot/Continue):</label
+            >
+            <input
+              type="text"
+              id="pivotContinueDecision"
+              name="pivotContinueDecision"
+              class="p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 transition-all duration-200"
+              placeholder="آیا بر اساس شواهد جمع‌آوری شده تغییر جهت می‌دهیم یا ادامه می‌دهیم؟"
+            />
+          </div>
+        </div>
+
+        <div id="step-11" class="step-content space-y-4">
+          <h2 class="text-xl font-semibold text-gray-800">خلاصه SKDEV</h2>
+          <p class="text-gray-600 mb-6">
+            مروری بر اطلاعات وارد شده شما. می‌توانید داده‌های JSON را کپی کنید.
+          </p>
+          <div id="summary-content" class="space-y-3"></div>
+          <div class="mt-6">
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">
+              داده‌های JSON:
+            </h3>
+            <pre
+              id="json-output"
+              class="bg-gray-800 text-white p-4 rounded-md text-sm overflow-x-auto"
+            ></pre>
+            <button
+              id="copy-json-btn"
+              class="mt-4 px-6 py-2 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-lg shadow-md transition-all duration-300"
+            >
+              کپی JSON
+            </button>
+            <button
+              id="download-json-btn"
+              class="mt-4 ml-3 px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg shadow-md transition-all duration-300"
+            >
+              دانلود JSON
+            </button>
+
+            <button
+              id="upload-json-btn"
+              class="mt-4 ml-3 px-6 py-2 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-lg shadow-md transition-all duration-300"
+            >
+              بارگذاری JSON
+            </button>
+
+            <input
+              type="file"
+              id="json-file-input"
+              accept="application/json"
+              class="hidden"
+            />
+
+            <div class="mt-4">
+              <label for="paste-json" class="text-sm font-medium text-gray-200"
+                >یا پیست JSON:</label
+              >
+              <textarea
+                id="paste-json"
+                rows="4"
+                class="w-full mt-2 p-2 rounded-md border border-gray-300 bg-gray-900 text-white"
+                placeholder="اینجا JSON را پیست کنید..."
+              ></textarea>
+              <div class="flex items-center">
+                <button
+                  id="import-paste-btn"
+                  class="mt-2 px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white rounded-md"
+                >
+                  ایمپورت از متن
+                </button>
+                <div
+                  id="import-message"
+                  class="mt-2 mr-4 text-sm text-green-700 hidden"
+                >
+                  ایمپورت با موفقیت انجام شد!
+                </div>
+              </div>
+            </div>
+
+            <div id="copy-message" class="mt-2 text-sm text-green-700 hidden">
+              کپی شد!
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-between mt-8">
+        <button
+          id="prev-btn"
+          class="px-6 py-2 rounded-lg font-semibold transition-all duration-300 bg-gray-200 text-gray-500 cursor-not-allowed"
+        >
+          قبلی
+        </button>
+        <button
+          id="next-btn"
+          class="px-6 py-2 rounded-lg font-semibold transition-all duration-300 bg-blue-500 hover:bg-blue-600 text-white shadow-md"
+        >
+          بعدی
+        </button>
+      </div>
+    </div>
+
+    <!-- Modal for messages -->
+    <div
+      id="skdev-modal"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 hidden"
+    >
+      <div class="bg-white rounded-lg p-6 w-full max-w-lg mx-4">
+        <div class="flex items-start justify-between">
+          <h3
+            id="skdev-modal-title"
+            class="text-lg font-semibold text-gray-900"
+          ></h3>
+          <button
+            id="skdev-modal-close"
+            class="text-gray-500 hover:text-gray-700 text-2xl leading-none"
+          >
+            &times;
+          </button>
+        </div>
+        <div
+          id="skdev-modal-body"
+          class="mt-4 text-gray-700 whitespace-pre-wrap"
+        ></div>
+        <div class="mt-6 flex justify-end">
+          <button
+            id="skdev-modal-ok"
+            class="px-4 py-2 bg-blue-500 text-white rounded-md"
+          >
+            باشه
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Global variables to store form data and current step
+      let formData = {};
+      let currentStep = 0;
+      const totalSteps = 12; // Including the summary step
+
+      // Get references to HTML elements
+      const stepContents = document.querySelectorAll(".step-content");
+      const stepIndicator = document.getElementById("step-indicator");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const summaryContent = document.getElementById("summary-content");
+      const jsonOutput = document.getElementById("json-output");
+      const copyJsonBtn = document.getElementById("copy-json-btn");
+      const copyMessage = document.getElementById("copy-message");
+
+      // Define the structure of steps and their fields, similar to the React app
+      // Added a 'label' property to each field for more robust summary generation
+      const stepsConfig = [
+        {
+          id: "step-0",
+          title: "گام 1: تعریف دقیق ایده",
+          description:
+            "هدف: دقیقاً روشن کنید که چه چیزی را می‌خواهید حل کنید یا به دست آورید.",
+          fields: [
+            { name: "productVision", label: "چشم‌انداز محصول" },
+            { name: "problemStatement", label: "بیانیه مشکل" },
+            { name: "targetAudience", label: "مخاطب هدف" },
+            { name: "coreAssumptions", label: "فرضیات اصلی" },
+          ],
+        },
+        {
+          id: "step-1",
+          title: "گام 2: تعیین اهداف و تعریف معیارهای موفقیت",
+          description: "هدف: اهداف قابل اندازه‌گیری برای MVP خود تعیین کنید.",
+          fields: [
+            { name: "mvpGoals", label: "اهداف MVP" },
+            { name: "successMetrics", label: "معیارهای کلیدی موفقیت (KPIs)" },
+          ],
+        },
+        {
+          id: "step-2",
+          title: "گام 3: اولویت‌بندی ویژگی‌ها (تعیین دامنه MVP)",
+          description:
+            "هدف: کوچکترین مجموعه ویژگی‌ها را که حداکثر ارزش را ارائه می‌دهد، شناسایی کنید.",
+          fields: [
+            { name: "mustHaveFeatures", label: "ویژگی‌های ضروری (Must-have)" },
+            {
+              name: "shouldHaveFeatures",
+              label: "ویژگی‌های مهم (Should-have)",
+            },
+            {
+              name: "couldHaveFeatures",
+              label: "ویژگی‌های قابل انجام (Could-have)",
+            },
+            {
+              name: "wontHaveFeatures",
+              label: "ویژگی‌های غیرضروری (Won't-have)",
+            },
+          ],
+        },
+        {
+          id: "step-3",
+          title: "گام 4: ایجاد داستان‌های کاربر و الزامات",
+          description:
+            "هدف: آنچه که ساخته خواهد شد را به صورت ساختاریافته مستند کنید.",
+          fields: [
+            { name: "userStory1", label: "داستان کاربر 1" },
+            { name: "acceptanceCriteria1", label: "معیارهای پذیرش 1" },
+            { name: "userStory2", label: "داستان کاربر 2 (اختیاری)" },
+            {
+              name: "acceptanceCriteria2",
+              label: "معیارهای پذیرش 2 (اختیاری)",
+            },
+          ],
+        },
+        {
+          id: "step-4",
+          title: "گام 5: نمونه‌سازی و طراحی",
+          description:
+            "هدف: محصول خود را تجسم کنید تا بازخورد اولیه را جمع‌آوری کنید.",
+          fields: [
+            { name: "prototypingTools", label: "ابزارهای نمونه‌سازی و طراحی" },
+            {
+              name: "wireframeLink",
+              label: "لینک وایرفریم‌ها/نمونه‌های اولیه",
+            },
+            { name: "feedbackSummary", label: "خلاصه بازخورد طراحی" },
+          ],
+        },
+        {
+          id: "step-5",
+          title: "گام 6: برنامه‌ریزی فنی و معماری",
+          description: "هدف: پشته فناوری و زیرساخت مناسب را انتخاب کنید.",
+          fields: [
+            { name: "frontendTech", label: "فناوری فرانت‌اند انتخاب شده" },
+            { name: "backendTech", label: "فناوری بک‌اند انتخاب شده" },
+            { name: "database", label: "پایگاه داده" },
+            { name: "cloudProvider", label: "ارائه‌دهنده ابری" },
+            { name: "securityConsiderations", label: "ملاحظات امنیتی کلیدی" },
+          ],
+        },
+        {
+          id: "step-6",
+          title: "گام 7: برنامه‌ریزی منابع و برآورد زمان‌بندی",
+          description:
+            "هدف: انتظارات روشنی برای اندازه تیم، بودجه و زمان‌بندی تحویل تعیین کنید.",
+          fields: [
+            { name: "teamRoles", label: "نقش‌های تیم" },
+            { name: "estimatedTimeline", label: "زمان‌بندی تخمینی" },
+            { name: "estimatedBudget", label: "بودجه تخمینی" },
+          ],
+        },
+        {
+          id: "step-7",
+          title: "گام 8: توسعه و تکرار",
+          description:
+            "هدف: MVP خود را به صورت افزایشی بسازید، به طور مداوم اعتبارسنجی کنید.",
+          fields: [
+            { name: "developmentApproach", label: "رویکرد توسعه" },
+            { name: "sprintLength", label: "طول اسپرینت" },
+            {
+              name: "challengesLearnings",
+              label: "چالش‌ها و آموخته‌های کلیدی",
+            },
+          ],
+        },
+        {
+          id: "step-8",
+          title: "گام 9: تست و تضمین کیفیت",
+          description: "هدف: از قابلیت اطمینان و کیفیت MVP اطمینان حاصل کنید.",
+          fields: [
+            { name: "testingMethods", label: "روش‌های تست مورد استفاده" },
+            { name: "bugsFound", label: "اشکالات کلیدی یافت شده" },
+            { name: "qaNotes", label: "یادداشت‌های QA" },
+          ],
+        },
+        {
+          id: "step-9",
+          title: "گام 10: راه‌اندازی MVP و اندازه‌گیری بازخورد",
+          description:
+            "هدف: محصول را برای مخاطبان هدف منتشر کنید تا بازخورد دریافت کنید.",
+          fields: [
+            { name: "launchDate", label: "تاریخ راه‌اندازی" },
+            { name: "analyticsTools", label: "ابزارهای تحلیل مورد استفاده" },
+            { name: "launchMetrics", label: "معیارهای راه‌اندازی کلیدی" },
+            { name: "initialFeedback", label: "بازخورد اولیه کاربر" },
+          ],
+        },
+        {
+          id: "step-10",
+          title: "گام 11: تکرار و بهبود",
+          description: "هدف: از MVP خود بیاموزید و به سرعت تکرار کنید.",
+          fields: [
+            { name: "improvementAreas", label: "زمینه‌های بهبود" },
+            { name: "nextSteps", label: "گام‌های بعدی" },
+            {
+              name: "pivotContinueDecision",
+              label: "تصمیم نهایی (Pivot/Continue)",
+            },
+          ],
+        },
+        {
+          id: "step-11",
+          title: "خلاصه SKDEV",
+          description: "مروری بر اطلاعات وارد شده شما.",
+          isSummary: true,
+        },
+      ];
+
+      // Function to update formData from the current step's inputs
+      function updateFormData() {
+        const currentStepConfig = stepsConfig[currentStep];
+        if (currentStepConfig && currentStepConfig.fields) {
+          currentStepConfig.fields.forEach((field) => {
+            const inputElement = document.getElementById(field.name);
+            if (inputElement) {
+              formData[field.name] = inputElement.value;
+            }
+          });
+        }
+      }
+
+      // Function to render the current step
+      function renderStep() {
+        // Hide all step contents
+        stepContents.forEach((step) => step.classList.remove("active"));
+
+        // Show the current step content
+        const activeStepElement = document.getElementById(
+          stepsConfig[currentStep].id
+        );
+        if (activeStepElement) {
+          activeStepElement.classList.add("active");
+        }
+
+        // Update step indicator
+        stepIndicator.textContent = `گام ${currentStep + 1} از ${totalSteps}`;
+
+        // Populate form fields with existing data if available
+        const currentStepConfig = stepsConfig[currentStep];
+        if (currentStepConfig && currentStepConfig.fields) {
+          currentStepConfig.fields.forEach((field) => {
+            const inputElement = document.getElementById(field.name);
+            if (inputElement && formData[field.name] !== undefined) {
+              inputElement.value = formData[field.name];
+            }
+          });
+        }
+
+        // Handle button states
+        prevBtn.disabled = currentStep === 0;
+        nextBtn.disabled = currentStep === totalSteps - 1;
+
+        // Change next button text on the last form step (before summary)
+        if (currentStep === totalSteps - 2) {
+          nextBtn.textContent = "مشاهده خلاصه";
+          nextBtn.classList.remove("bg-blue-500", "hover:bg-blue-600");
+          nextBtn.classList.add("bg-green-600", "hover:bg-green-700");
+        } else {
+          nextBtn.textContent = "بعدی";
+          nextBtn.classList.remove("bg-green-600", "hover:bg-green-700");
+          nextBtn.classList.add("bg-blue-500", "hover:bg-blue-600");
+        }
+
+        // Update prev button style when disabled/enabled
+        if (prevBtn.disabled) {
+          prevBtn.classList.remove(
+            "bg-blue-500",
+            "hover:bg-blue-600",
+            "text-white",
+            "shadow-md"
+          );
+          prevBtn.classList.add(
+            "bg-gray-200",
+            "text-gray-500",
+            "cursor-not-allowed"
+          );
+        } else {
+          prevBtn.classList.remove(
+            "bg-gray-200",
+            "text-gray-500",
+            "cursor-not-allowed"
+          );
+          prevBtn.classList.add(
+            "bg-blue-500",
+            "hover:bg-blue-600",
+            "text-white",
+            "shadow-md"
+          );
+        }
+
+        // If on summary step, display the summary
+        if (stepsConfig[currentStep].isSummary) {
+          displaySummary();
+        }
+
+        // Update visual progress bar
+        updateProgressBar();
+      }
+
+      // Update progress bar UI
+      const skdevProgress = document.getElementById("skdev-progress");
+      const progressText = document.getElementById("progress-text");
+      function updateProgressBar() {
+        if (!skdevProgress || typeof currentStep !== "number") return;
+        const percent = Math.round((currentStep / (totalSteps - 1)) * 100);
+        skdevProgress.style.width = percent + "%";
+        if (progressText) progressText.textContent = percent + "%";
+      }
+
+      // Function to display the summary
+      function displaySummary() {
+        summaryContent.innerHTML = ""; // Clear previous summary
+        // Iterate through all steps and their fields to display a comprehensive summary
+        stepsConfig.forEach((step) => {
+          if (step.fields) {
+            // Add a heading for each section in the summary
+            const sectionHeading = document.createElement("h3");
+            sectionHeading.classList.add(
+              "text-lg",
+              "font-semibold",
+              "text-gray-800",
+              "mt-4",
+              "mb-2"
+            );
+            sectionHeading.textContent = step.title;
+            summaryContent.appendChild(sectionHeading);
+
+            step.fields.forEach((field) => {
+              const value = formData[field.name] || "خالی"; // Use 'خالی' for empty fields
+              const div = document.createElement("div");
+              div.classList.add(
+                "p-3",
+                "bg-gray-50",
+                "rounded-lg",
+                "shadow-sm",
+                "mb-2"
+              ); // Add mb-2 for spacing
+              div.innerHTML = `<p class="font-medium text-gray-700">${field.label}:</p><p class="text-gray-900 break-words whitespace-pre-wrap">${value}</p>`;
+              summaryContent.appendChild(div);
+            });
+          }
+        });
+        jsonOutput.textContent = JSON.stringify(formData, null, 2); // Pretty print JSON
+      }
+
+      // Event listeners for navigation buttons
+      nextBtn.addEventListener("click", () => {
+        if (currentStep < totalSteps - 1) {
+          updateFormData(); // Save current step's data before moving
+          currentStep++;
+          renderStep();
+        }
+      });
+
+      prevBtn.addEventListener("click", () => {
+        if (currentStep > 0) {
+          updateFormData(); // Save current step's data before moving back
+          currentStep--;
+          renderStep();
+        }
+      });
+
+      // Event listener for all input/textarea changes to keep formData updated in real-time
+      document.querySelectorAll("input, textarea").forEach((element) => {
+        element.addEventListener("input", (event) => {
+          formData[event.target.name] = event.target.value;
+          localStorage.setItem("skdevFormData", JSON.stringify(formData)); // Save to localStorage
+        });
+      });
+
+      // Modal helpers
+      const skdevModal = document.getElementById("skdev-modal");
+      const skdevModalTitle = document.getElementById("skdev-modal-title");
+      const skdevModalBody = document.getElementById("skdev-modal-body");
+      const skdevModalClose = document.getElementById("skdev-modal-close");
+      const skdevModalOk = document.getElementById("skdev-modal-ok");
+
+      function showModal(type, title, message, autoCloseMs) {
+        // type: 'info'|'success'|'error'|'warning' (currently only for title styling if needed)
+        skdevModalTitle.textContent = title || "پیام";
+        skdevModalBody.textContent = message || "";
+        skdevModal.classList.remove("hidden");
+        if (autoCloseMs && typeof autoCloseMs === "number") {
+          setTimeout(() => {
+            skdevModal.classList.add("hidden");
+          }, autoCloseMs);
+        }
+      }
+
+      function hideModal() {
+        skdevModal.classList.add("hidden");
+      }
+
+      skdevModalClose.addEventListener("click", hideModal);
+      skdevModalOk.addEventListener("click", hideModal);
+
+      // Copy JSON to clipboard functionality
+      copyJsonBtn.addEventListener("click", () => {
+        const jsonText = jsonOutput.textContent;
+        navigator.clipboard
+          .writeText(jsonText)
+          .then(() => {
+            copyMessage.classList.remove("hidden");
+            setTimeout(() => {
+              copyMessage.classList.add("hidden");
+            }, 2000);
+          })
+          .catch((err) => {
+            console.error("Failed to copy text: ", err);
+            showModal(
+              "error",
+              "کپی ناموفق",
+              "خطا در کپی کردن متن. لطفاً به صورت دستی کپی کنید."
+            );
+          });
+      });
+
+      // New: Download JSON as a file
+      const downloadJsonBtn = document.getElementById("download-json-btn");
+      downloadJsonBtn.addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(formData, null, 2)], {
+          type: "application/json",
+        });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "skdev-data.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+
+      // New: Upload JSON file and import
+      const uploadJsonBtn = document.getElementById("upload-json-btn");
+      const jsonFileInput = document.getElementById("json-file-input");
+
+      uploadJsonBtn.addEventListener("click", () => {
+        jsonFileInput.click();
+      });
+
+      jsonFileInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const parsed = JSON.parse(e.target.result);
+            importData(parsed);
+          } catch (err) {
+            showModal(
+              "error",
+              "JSON نامعتبر",
+              "فایل JSON نامعتبر است. لطفاً فایل صحیح را انتخاب کنید."
+            );
+            console.error(err);
+          }
+        };
+        reader.readAsText(file);
+        // reset input so the same file can be uploaded again if needed
+        jsonFileInput.value = "";
+      });
+
+      // New: Import from pasted JSON
+      const pasteJsonTextarea = document.getElementById("paste-json");
+      const importPasteBtn = document.getElementById("import-paste-btn");
+      const importMessage = document.getElementById("import-message");
+
+      importPasteBtn.addEventListener("click", () => {
+        const text = pasteJsonTextarea.value.trim();
+        if (!text) {
+          showModal("warning", "ورودی خالی", "لطفاً JSON را پیست کنید.");
+          return;
+        }
+        try {
+          const parsed = JSON.parse(text);
+          importData(parsed);
+        } catch (err) {
+          showModal(
+            "error",
+            "JSON نامعتبر",
+            "متن JSON نامعتبر است. لطفاً JSON معتبر پیست کنید."
+          );
+          console.error(err);
+        }
+      });
+
+      // Helper: Import parsed object into the form
+      function importData(data) {
+        if (typeof data !== "object" || data === null) {
+          showModal("error", "JSON نامعتبر", "داده JSON باید یک شیء باشد.");
+          return;
+        }
+
+        // Overwrite formData with keys from parsed data
+        formData = Object.assign({}, data);
+        // Persist to localStorage
+        localStorage.setItem("skdevFormData", JSON.stringify(formData));
+
+        // Populate inputs for known fields
+        stepsConfig.forEach((step) => {
+          if (step.fields) {
+            step.fields.forEach((field) => {
+              const el = document.getElementById(field.name);
+              if (el) {
+                el.value = formData[field.name] || "";
+              }
+            });
+          }
+        });
+
+        // Give user feedback
+        importMessage.classList.remove("hidden");
+        setTimeout(() => importMessage.classList.add("hidden"), 3000);
+
+        // Show summary step so user can confirm
+        currentStep = Math.min(stepsConfig.length - 1, currentStep);
+        renderStep();
+      }
+
+      // Initial render on page load
+      document.addEventListener("DOMContentLoaded", () => {
+        // Restore formData from localStorage if available
+        const savedFormData = localStorage.getItem("skdevFormData");
+        if (savedFormData) {
+          formData = JSON.parse(savedFormData);
+        }
+        renderStep();
+      });
+    </script>
+  </body>
+</html>
